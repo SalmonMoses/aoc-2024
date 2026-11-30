@@ -4,7 +4,7 @@ import me.salmonmoses.days.Day
 import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 
 @Single
@@ -41,8 +41,8 @@ class Day8 : DayTask {
                         "............", "34"
         )
 
-    fun getNodes(input: List<String>): Map<Char, List<Vector>> {
-        val nodes = mutableMapOf<Char, MutableList<Vector>>()
+    fun getNodes(input: List<String>): Map<Char, List<Vector2>> {
+        val nodes = mutableMapOf<Char, MutableList<Vector2>>()
         input.indices.forEach { y ->
             input[y].indices.forEach { x ->
                 val frequency = input[y][x]
@@ -50,7 +50,7 @@ class Day8 : DayTask {
                     if (nodes[frequency] == null) {
                         nodes[frequency] = mutableListOf()
                     }
-                    nodes[frequency]!!.add(Vector(x, y))
+                    nodes[frequency]!!.add(Vector2(x, y))
                 }
             }
         }
@@ -60,7 +60,7 @@ class Day8 : DayTask {
     override fun task1(input: List<String>, params: ParamsMap): String {
         val nodes = getNodes(input)
         val size = input.size
-        val antinodes = mutableSetOf<Vector>()
+        val antinodes = mutableSetOf<Vector2>()
         nodes.forEach { (_, antennas) ->
             antennas.forEachIndexed { first, firstAntenna ->
                 ((first + 1)..<antennas.size).forEach { second ->
@@ -77,7 +77,7 @@ class Day8 : DayTask {
     override fun task2(input: List<String>, params: ParamsMap): String {
         val nodes = getNodes(input)
         val size = input.size
-        val antinodes = mutableSetOf<Vector>()
+        val antinodes = mutableSetOf<Vector2>()
         nodes.forEach { (_, antennas) ->
             antennas.forEachIndexed { first, firstAntenna ->
                 ((first + 1)..<antennas.size).forEach { second ->

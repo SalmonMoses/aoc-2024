@@ -6,15 +6,9 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.Box
 import me.salmonmoses.geometry.Polygon
-import me.salmonmoses.geometry.Vector
-import me.salmonmoses.geometry.VirtualGrid
+import me.salmonmoses.geometry.Vector2
 import me.salmonmoses.utils.cartesianProductWithoutRepeats
 import org.koin.core.annotation.Single
-import java.awt.Dimension
-import java.awt.image.BufferedImage
-import java.io.FileOutputStream
-import java.io.OutputStream
-import javax.imageio.ImageIO
 
 @Single
 @Day(9, 2025)
@@ -48,7 +42,7 @@ class Day9 : DayTask {
     ): String {
         val redTiles = input.map {
             val coords = it.split(",")
-            Vector(coords[0].toInt(), coords[1].toInt())
+            Vector2(coords[0].toInt(), coords[1].toInt())
         }
 
         return redTiles.cartesianProductWithoutRepeats()
@@ -62,7 +56,7 @@ class Day9 : DayTask {
     ): String {
         val redTiles = input.map {
             val coords = it.split(",")
-            Vector(coords[0].toInt(), coords[1].toInt())
+            Vector2(coords[0].toInt(), coords[1].toInt())
         }
 
         val polygon = Polygon(redTiles)

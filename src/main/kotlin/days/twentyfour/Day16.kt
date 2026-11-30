@@ -5,7 +5,7 @@ import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.Grid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 import java.util.*
 
@@ -49,21 +49,21 @@ class Day16 : DayTask {
                         "###############", "45"
         )
 
-    private data class PathfindingInfo(val cameFrom: Vector?, val direction: Vector, val score: Int)
+    private data class PathfindingInfo(val cameFrom: Vector2?, val direction: Vector2, val score: Int)
 
     override fun task1(input: List<String>, params: ParamsMap): String {
-        var start = Vector(0, 0)
-        var end = Vector(0, 0)
+        var start = Vector2(0, 0)
+        var end = Vector2(0, 0)
         val grid = Grid(input.mapIndexed { y, row ->
             row.mapIndexed { x, cell ->
                 when (cell) {
                     'S' -> {
-                        start = Vector(x, y)
+                        start = Vector2(x, y)
                         false
                     }
 
                     'E' -> {
-                        end = Vector(x, y)
+                        end = Vector2(x, y)
                         false
                     }
 
@@ -74,9 +74,9 @@ class Day16 : DayTask {
             }
         })
         val infos = mutableMapOf(
-                start to PathfindingInfo(null, Vector(1, 0), 0),
+                start to PathfindingInfo(null, Vector2(1, 0), 0),
         )
-        val frontier = PriorityQueue<Pair<Vector, Int>> { first, second -> first.second - second.second }
+        val frontier = PriorityQueue<Pair<Vector2, Int>> { first, second -> first.second - second.second }
         frontier.offer(start to 0)
         while (frontier.isNotEmpty()) {
             val current = frontier.poll().first
@@ -102,18 +102,18 @@ class Day16 : DayTask {
     }
 
     override fun task2(input: List<String>, params: ParamsMap): String {
-        var start = Vector(0, 0)
-        var end = Vector(0, 0)
+        var start = Vector2(0, 0)
+        var end = Vector2(0, 0)
         val grid = Grid(input.mapIndexed { y, row ->
             row.mapIndexed { x, cell ->
                 when (cell) {
                     'S' -> {
-                        start = Vector(x, y)
+                        start = Vector2(x, y)
                         false
                     }
 
                     'E' -> {
-                        end = Vector(x, y)
+                        end = Vector2(x, y)
                         false
                     }
 
@@ -124,9 +124,9 @@ class Day16 : DayTask {
             }
         })
         val infos = mutableMapOf(
-                start to PathfindingInfo(null, Vector(1, 0), 0),
+                start to PathfindingInfo(null, Vector2(1, 0), 0),
         )
-        val frontier = PriorityQueue<Pair<Vector, Int>> { first, second -> first.second - second.second }
+        val frontier = PriorityQueue<Pair<Vector2, Int>> { first, second -> first.second - second.second }
         frontier.offer(start to 0)
         while (frontier.isNotEmpty()) {
             val current = frontier.poll().first
@@ -148,8 +148,8 @@ class Day16 : DayTask {
                 }
             }
         }
-        val path = mutableSetOf<Vector>()
-        var currentNode: Vector? = end
+        val path = mutableSetOf<Vector2>()
+        var currentNode: Vector2? = end
         while (currentNode != null) {
             path.add(currentNode)
             currentNode = infos[currentNode]?.cameFrom

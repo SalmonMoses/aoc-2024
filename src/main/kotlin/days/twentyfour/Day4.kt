@@ -5,7 +5,7 @@ import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.Grid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 
 @Single
@@ -64,8 +64,8 @@ class Day4 : DayTask {
         val grid = Grid(input.map { it.split("").filter(String::isNotBlank) })
         val starts = grid.filter { it.x in 1..<(grid.width - 1) && it.y in 1..<(grid.height - 1) && grid[it] == "A" }
 
-        val rightDiagonal = Vector(1, 1)
-        val leftDiagonal = Vector(-1, 1)
+        val rightDiagonal = Vector2(1, 1)
+        val leftDiagonal = Vector2(-1, 1)
         var xmasCount = 0
         for (point in starts) {
             if (((grid[point + rightDiagonal] == "M" && grid[point - rightDiagonal] == "S")

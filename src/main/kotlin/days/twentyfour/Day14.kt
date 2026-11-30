@@ -4,7 +4,7 @@ import me.salmonmoses.days.Day
 import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 import java.awt.Dimension
 import java.awt.image.BufferedImage
@@ -14,7 +14,7 @@ import javax.imageio.ImageIO
 @Single
 @Day(14, 2024)
 class Day14 : DayTask {
-    private data class Robot(var position: Vector, val velocity: Vector)
+    private data class Robot(var position: Vector2, val velocity: Vector2)
 
     override val spec1: TaskSpec
         get() = TaskSpec(
@@ -42,7 +42,7 @@ class Day14 : DayTask {
         val robotsByPosition = robots.groupBy { it.position }
         (0..<height).forEach { y ->
             (0..<width).forEach { x ->
-                val robotsNumber = robotsByPosition[Vector(x, y)]?.size?.let { 0xffffff } ?: 0
+                val robotsNumber = robotsByPosition[Vector2(x, y)]?.size?.let { 0xffffff } ?: 0
                 img.setRGB(x, y, robotsNumber)
             }
         }
@@ -72,8 +72,8 @@ class Day14 : DayTask {
         var width = 0
         var height = 0
         val robots = robotPattern.findAll(input.joinToString("\n")).map {
-            val startingPosition = Vector(it.groupValues[1].toInt(), it.groupValues[2].toInt())
-            val velocity = Vector(it.groupValues[3].toInt(), it.groupValues[4].toInt())
+            val startingPosition = Vector2(it.groupValues[1].toInt(), it.groupValues[2].toInt())
+            val velocity = Vector2(it.groupValues[3].toInt(), it.groupValues[4].toInt())
             if (startingPosition.x > width) {
                 width = startingPosition.x
             }
@@ -84,7 +84,7 @@ class Day14 : DayTask {
         }.toList()
         repeat(100) {
             robots.forEach {
-                it.position = Vector(
+                it.position = Vector2(
                         (it.position.x + it.velocity.x + width + 1) % (width + 1),
                         (it.position.y + it.velocity.y + height + 1) % (height + 1)
                 )
@@ -97,8 +97,8 @@ class Day14 : DayTask {
         var width = 0
         var height = 0
         val robots = robotPattern.findAll(input.joinToString("\n")).map {
-            val startingPosition = Vector(it.groupValues[1].toInt(), it.groupValues[2].toInt())
-            val velocity = Vector(it.groupValues[3].toInt(), it.groupValues[4].toInt())
+            val startingPosition = Vector2(it.groupValues[1].toInt(), it.groupValues[2].toInt())
+            val velocity = Vector2(it.groupValues[3].toInt(), it.groupValues[4].toInt())
             if (startingPosition.x > width) {
                 width = startingPosition.x
             }
@@ -109,7 +109,7 @@ class Day14 : DayTask {
         }.toList()
         repeat(100000) { step ->
             robots.forEach {
-                it.position = Vector(
+                it.position = Vector2(
                         (it.position.x + it.velocity.x + width + 1) % (width + 1),
                         (it.position.y + it.velocity.y + height + 1) % (height + 1)
                 )

@@ -1,6 +1,6 @@
 package me.salmonmoses.geometry
 
-class Polygon(val vertices: List<Vector>) {
+class Polygon(val vertices: List<Vector2>) {
     val edges: List<Box>
 
     init {
@@ -11,7 +11,7 @@ class Polygon(val vertices: List<Vector>) {
         edges = nextEdges.toList()
     }
 
-    operator fun contains(point: Vector): Boolean {
+    operator fun contains(point: Vector2): Boolean {
         val intersections = edges
                 .count {
                     it.isVerticalLine &&
@@ -29,9 +29,7 @@ class Polygon(val vertices: List<Vector>) {
         ) || s.y == e.y && s.y in (other.minY + 1)..<other.maxY && maxOf(
                 minOf(s.x, e.x),
                 other.minX
-        ) < minOf(
-                maxOf(s.x, e.x), other.maxX
-        )
+        ) < minOf(maxOf(s.x, e.x), other.maxX)
     }
 
 }

@@ -6,7 +6,7 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.utils.DequeIterator
 import me.salmonmoses.geometry.Grid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 
 @Single
@@ -36,31 +36,31 @@ class Day12 : DayTask {
         )
 
     private val neighbors = listOf(
-            Vector(1, 0),
-            Vector(-1, 0),
-            Vector(0, 1),
-            Vector(0, -1)
+            Vector2(1, 0),
+            Vector2(-1, 0),
+            Vector2(0, 1),
+            Vector2(0, -1)
     )
 
     private val corners = listOf(
-            listOf(Vector(0, -1), Vector(1, -1), Vector(1, 0)),
-            listOf(Vector(0, 1), Vector(1, 1), Vector(1, 0)),
-            listOf(Vector(0, -1), Vector(-1, -1), Vector(-1, 0)),
-            listOf(Vector(0, 1), Vector(-1, 1), Vector(-1, 0)),
+            listOf(Vector2(0, -1), Vector2(1, -1), Vector2(1, 0)),
+            listOf(Vector2(0, 1), Vector2(1, 1), Vector2(1, 0)),
+            listOf(Vector2(0, -1), Vector2(-1, -1), Vector2(-1, 0)),
+            listOf(Vector2(0, 1), Vector2(-1, 1), Vector2(-1, 0)),
     )
 
-    private data class Region(val points: Set<Vector>, val perimeter: Long) {
+    private data class Region(val points: Set<Vector2>, val perimeter: Long) {
         val price = points.size.toLong() * perimeter
     }
 
-    private data class SideRegion(val points: Set<Vector>, val sides: Long) {
+    private data class SideRegion(val points: Set<Vector2>, val sides: Long) {
         val price = points.size.toLong() * sides
     }
 
-    private fun findRegion(grid: Grid<Char>, start: Vector): Region {
-        val visited = mutableSetOf<Vector>()
-        val frontier = ArrayDeque<Vector>()
-        val region = mutableSetOf<Vector>()
+    private fun findRegion(grid: Grid<Char>, start: Vector2): Region {
+        val visited = mutableSetOf<Vector2>()
+        val frontier = ArrayDeque<Vector2>()
+        val region = mutableSetOf<Vector2>()
         val regionChar = grid[start]
         var perimeter = 0L
         region.add(start)
@@ -86,10 +86,10 @@ class Day12 : DayTask {
         return Region(region, perimeter)
     }
 
-    private fun findRegionWithSides(grid: Grid<Char>, start: Vector): SideRegion {
-        val visited = mutableSetOf<Vector>()
-        val frontier = ArrayDeque<Vector>()
-        val region = mutableSetOf<Vector>()
+    private fun findRegionWithSides(grid: Grid<Char>, start: Vector2): SideRegion {
+        val visited = mutableSetOf<Vector2>()
+        val frontier = ArrayDeque<Vector2>()
+        val region = mutableSetOf<Vector2>()
         val regionChar = grid[start]
         var sides = 0L
         region.add(start)
@@ -122,7 +122,7 @@ class Day12 : DayTask {
 
     override fun task1(input: List<String>, params: ParamsMap): String {
         val grid = Grid(input.map { row -> row.trim().toList() })
-        val alreadyInRegion = mutableSetOf<Vector>()
+        val alreadyInRegion = mutableSetOf<Vector2>()
         val regions = mutableListOf<Region>()
         for (point in grid) {
             if (point in alreadyInRegion) {
@@ -137,7 +137,7 @@ class Day12 : DayTask {
 
     override fun task2(input: List<String>, params: ParamsMap): String {
         val grid = Grid(input.map { row -> row.trim().toList() })
-        val alreadyInRegion = mutableSetOf<Vector>()
+        val alreadyInRegion = mutableSetOf<Vector2>()
         val regions = mutableListOf<SideRegion>()
         for (point in grid) {
             if (point in alreadyInRegion) {

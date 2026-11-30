@@ -6,7 +6,7 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.Grid
 import me.salmonmoses.geometry.MutableGrid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 
 @Single
@@ -101,8 +101,8 @@ class Day7 : DayTask {
 
     private fun traceTimeline(
             grid: Grid<GridObject>,
-            start: Vector,
-            cachedTimelines: MutableMap<Vector, Long>
+            start: Vector2,
+            cachedTimelines: MutableMap<Vector2, Long>
     ): Long {
         if (cachedTimelines.containsKey(start)) {
             return cachedTimelines[start]!!
@@ -118,8 +118,8 @@ class Day7 : DayTask {
             y++
         }
 
-        timelines += traceTimeline(grid, Vector(start.x - 1, y + 1), cachedTimelines)
-        timelines += traceTimeline(grid, Vector(start.x + 1, y + 1), cachedTimelines)
+        timelines += traceTimeline(grid, Vector2(start.x - 1, y + 1), cachedTimelines)
+        timelines += traceTimeline(grid, Vector2(start.x + 1, y + 1), cachedTimelines)
 
         cachedTimelines[start] = timelines
         return timelines
@@ -141,7 +141,7 @@ class Day7 : DayTask {
             if (grid[x, 0] == GridObject.Start) {
                 return ((traceTimeline(
                         grid,
-                        Vector(x, 1),
+                        Vector2(x, 1),
                         mutableMapOf()
                 ) + 1) / 2).toString()
             }

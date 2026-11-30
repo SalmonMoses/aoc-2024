@@ -6,15 +6,15 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.BaseGrid
 import me.salmonmoses.geometry.MutableGrid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import me.salmonmoses.utils.*
 import org.koin.core.annotation.Single
 
 enum class MapEntityType { Wall, Box, Floor }
 class MapEntity(
         val type: MapEntityType,
-        var position: Vector,
-        val size: Vector
+        var position: Vector2,
+        val size: Vector2
 )
 
 class RobotMap(val width: Int, val height: Int) {
@@ -23,24 +23,24 @@ class RobotMap(val width: Int, val height: Int) {
     fun placeEntity(entity: MapEntity) {
         (0..<entity.size.y).forEach { dy ->
             (0..<entity.size.x).forEach { dx ->
-                val offset = Vector(dx, dy)
+                val offset = Vector2(dx, dy)
                 grid[entity.position + offset] = entity
             }
         }
     }
 
-    fun removeEntity(position: Vector) {
+    fun removeEntity(position: Vector2) {
         grid[position]?.let { entity ->
             (0..<entity.size.y).forEach { dy ->
                 (0..<entity.size.x).forEach { dx ->
-                    val offset = Vector(dx, dy)
+                    val offset = Vector2(dx, dy)
                     grid[position + offset] = null
                 }
             }
         }
     }
 
-    private fun checkMoveOneEntity(start: Vector, direction: Vector): List<MapEntity> {
+    private fun checkMoveOneEntity(start: Vector2, direction: Vector2): List<MapEntity> {
         val entityToMove = grid[start]
         if (entityToMove == null) {
             return listOf()
@@ -50,7 +50,7 @@ class RobotMap(val width: Int, val height: Int) {
         val obstacles = mutableListOf<MapEntity>()
         (0..<entityToMove.size.y).forEach { dy ->
             (0..<entityToMove.size.x).forEach { dx ->
-                val offset = Vector(dx, dy)
+                val offset = Vector2(dx, dy)
                 val obstacleOnNewPlace = grid[entityToMove.position + offset + direction]
                 if (obstacleOnNewPlace != null && obstacleOnNewPlace !== entityToMove) {
                     obstacles.add(obstacleOnNewPlace)
@@ -60,7 +60,7 @@ class RobotMap(val width: Int, val height: Int) {
         return obstacles
     }
 
-    fun tryMove(start: Vector, direction: Vector): Boolean {
+    fun tryMove(start: Vector2, direction: Vector2): Boolean {
         val entityOnStart = grid[start] ?: return true
         val entitiesToCheck = ArrayDeque<MapEntity>()
         val entitiesToMove = ArrayDeque<MapEntity>()
@@ -80,7 +80,7 @@ class RobotMap(val width: Int, val height: Int) {
         return true
     }
 
-    fun printMap(robot: Vector) {
+    fun printMap(robot: Vector2) {
         for (y in 0..<height) {
             for (x in 0..<width) {
                 if (x == robot.x && y == robot.y) {
@@ -165,13 +165,13 @@ class Day15 : DayTask {
         )
 
     private val directions = mapOf(
-            '>' to Vector(1, 0),
-            '^' to Vector(0, -1),
-            '<' to Vector(-1, 0),
-            'v' to Vector(0, 1),
+            '>' to Vector2(1, 0),
+            '^' to Vector2(0, -1),
+            '<' to Vector2(-1, 0),
+            'v' to Vector2(0, 1),
     )
 
-    private fun printMap(map: BaseGrid<MapEntityType>, robot: Vector) {
+    private fun printMap(map: BaseGrid<MapEntityType>, robot: Vector2) {
         for (y in 0..<map.height) {
             for (x in 0..<map.width) {
                 if (x == robot.x && y == robot.y) {
@@ -192,7 +192,7 @@ class Day15 : DayTask {
     override fun task1(input: List<String>, params: ParamsMap): String {
         val inputIterator = input.iterator().withIndex()
         val rows = mutableListOf<MutableList<MapEntityType>>()
-        var robotPosition = Vector(0, 0)
+        var robotPosition = Vector2(0, 0)
         while (inputIterator.hasNext()) {
             val line = inputIterator.next()
             if (line.value.isEmpty()) {
@@ -203,7 +203,7 @@ class Day15 : DayTask {
                     '#' -> MapEntityType.Wall
                     'O' -> MapEntityType.Box
                     '@' -> {
-                        robotPosition = Vector(x, line.index)
+                        robotPosition = Vector2(x, line.index)
                         MapEntityType.Floor
                     }
 
@@ -217,7 +217,7 @@ class Day15 : DayTask {
             for (cmd in cmdLine) {
                 val direction = directions[cmd]!!
                 var nextPosition = robotPosition + direction
-                val boxesToMove = ArrayDeque<Vector>()
+                val boxesToMove = ArrayDeque<Vector2>()
                 var shouldMove = true
                 while (map.isValid(nextPosition)) {
                     if (map[nextPosition] == MapEntityType.Wall) {
@@ -245,7 +245,7 @@ class Day15 : DayTask {
     override fun task2(input: List<String>, params: ParamsMap): String {
         val inputIterator = input.iterator().withIndex()
         val entities = mutableListOf<MapEntity>()
-        var robotPosition = Vector(0, 0)
+        var robotPosition = Vector2(0, 0)
         var width = 0
         var height = 0
         while (inputIterator.hasNext()) {
@@ -257,10 +257,10 @@ class Day15 : DayTask {
             height = line.index + 1
             entities.addAll(line.value.trim().mapIndexed { x, char ->
                 when (char) {
-                    '#' -> MapEntity(MapEntityType.Wall, Vector(x * 2, line.index), Vector(2, 1))
-                    'O' -> MapEntity(MapEntityType.Box, Vector(x * 2, line.index), Vector(2, 1))
+                    '#' -> MapEntity(MapEntityType.Wall, Vector2(x * 2, line.index), Vector2(2, 1))
+                    'O' -> MapEntity(MapEntityType.Box, Vector2(x * 2, line.index), Vector2(2, 1))
                     '@' -> {
-                        robotPosition = Vector(x * 2, line.index)
+                        robotPosition = Vector2(x * 2, line.index)
                         null
                     }
 

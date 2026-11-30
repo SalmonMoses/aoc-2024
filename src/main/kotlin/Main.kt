@@ -10,6 +10,5 @@ fun main() {
         modules(TaskRunnerModule().module)
     }.koin
 
-//    koin.get<TaskRunner>().runToday()
-    koin.get<TaskRunner>().runDay(9, 2025)
+    koin.get<TaskRunner>().runToday()
 }

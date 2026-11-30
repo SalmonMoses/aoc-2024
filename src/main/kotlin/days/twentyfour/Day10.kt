@@ -6,7 +6,7 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.utils.DequeIterator
 import me.salmonmoses.geometry.Grid
-import me.salmonmoses.geometry.Vector
+import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 
 @Single
@@ -35,14 +35,14 @@ class Day10 : DayTask {
                         "10456732", "81"
         )
 
-    private fun traceTrailToNine(start: Vector, grid: Grid<Int>): Int {
+    private fun traceTrailToNine(start: Vector2, grid: Grid<Int>): Int {
         if (!grid.isValid(start) || grid[start] != 0) {
             return 0
         }
 
         var visitedNines = 0
-        val frontier = ArrayDeque<Vector>()
-        val visited = mutableSetOf<Vector>()
+        val frontier = ArrayDeque<Vector2>()
+        val visited = mutableSetOf<Vector2>()
         frontier.addLast(start)
         for (current in DequeIterator(frontier)) {
             if (current in visited) {
@@ -60,13 +60,13 @@ class Day10 : DayTask {
         return visitedNines
     }
 
-    private fun traceTrailNumber(start: Vector, grid: Grid<Int>): Int {
+    private fun traceTrailNumber(start: Vector2, grid: Grid<Int>): Int {
         if (!grid.isValid(start) || grid[start] != 0) {
             return 0
         }
 
         var trails = 1
-        val frontier = ArrayDeque<Vector>()
+        val frontier = ArrayDeque<Vector2>()
         frontier.addLast(start)
         for (current in DequeIterator(frontier)) {
             if (grid[current] != 9) {
