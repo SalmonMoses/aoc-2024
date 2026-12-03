@@ -4,6 +4,7 @@ import me.salmonmoses.days.Day
 import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
+import me.salmonmoses.utils.countBy
 import org.koin.core.annotation.Single
 
 @Single
@@ -63,8 +64,7 @@ class Day1 : DayTask {
     }
 
     fun task(input: List<String>, ascending: Boolean): String = input.map { it.toInt() }
-            .groupBy { it }
-            .mapValues { it.value.size }
+            .countBy { it }
             .toList()
             .sortedBy(ascending = ascending) { it.second }
             .take(3)

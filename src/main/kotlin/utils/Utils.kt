@@ -25,6 +25,8 @@ fun <S, T> Iterable<S>.steppedReduce(initial: T, operation: (T, S) -> T): Iterab
     }
 }
 
+fun <S, T> Iterable<S>.countBy(keySelector: (S) -> T): Map<T, Int> = this.groupingBy(keySelector).eachCount()
+
 fun Double.isInteger(): Boolean = (this - roundToLong()).absoluteValue < 0.000001
 
 fun Int.factorial(): Long {

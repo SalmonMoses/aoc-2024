@@ -58,7 +58,8 @@ abstract class BaseGrid<T> : Iterable<Vector2> {
             (0..<height).cartesianProduct(0..<width).map { (x, y) -> Vector2(x, y) }.iterator()
 }
 
-open class Grid<T>(final override val width: Int, final override val height: Int, init: (Vector2) -> T) : BaseGrid<T>() {
+open class Grid<T>(final override val width: Int, final override val height: Int, init: (Vector2) -> T) :
+        BaseGrid<T>() {
     protected val grid = ArrayList<T>(width * height)
 
     init {
@@ -120,6 +121,9 @@ open class VirtualGrid<T>(
     operator fun contains(point: Vector2): Boolean = point in elements
 
     fun values(): Iterable<Pair<Vector2, T>> = elements.map { Pair(it.key, it.value) }
+    fun iterateByRows(): Iterable<Pair<Vector2, T>> = elements
+            .toSortedMap(Comparator<Vector2> { coord, _ -> coord.y }.thenComparing { coord, _ -> coord.x })
+            .map { Pair(it.key, it.value) }
 }
 
 class MutableVirtualGrid<T>(

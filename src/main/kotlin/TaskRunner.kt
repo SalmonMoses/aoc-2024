@@ -41,12 +41,8 @@ class TaskRunner(
                 checkSpec(it, DayTask::task1, spec, "task 1")
             }
 
-            try {
-                it.spec2?.let { spec ->
-                    checkSpec(it, DayTask::task2, spec, "task 2")
-                }
-            } catch (e: NotImplementedError) {
-                println(getNotImplementedError("task 2"))
+            it.spec2?.let { spec ->
+                checkSpec(it, DayTask::task2, spec, "task 2")
             }
 
             val input = inputService.getDayInput(day, year)

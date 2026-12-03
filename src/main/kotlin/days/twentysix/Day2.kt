@@ -4,8 +4,8 @@ import me.salmonmoses.days.Day
 import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
+import me.salmonmoses.utils.countBy
 import org.koin.core.annotation.Single
-import kotlin.collections.remove
 
 @Single
 @Day(2, 2026)
@@ -26,41 +26,39 @@ class Day2 : DayTask {
     }
 
     override fun task1(input: List<String>, params: ParamsMap): String {
-        var totalDistance = 0
+        var totalRounds = 0
         var curPos = 0
-        val program = input[0].trim()
-        for (nextWaypoint in program) {
-            val nextPos = waypoints.indexOf(nextWaypoint)
-            totalDistance += distanceBetweenWaypoints(curPos, nextPos)
+        val program = input[0].trim().map(waypoints::indexOf)
+        for (nextPos in program) {
+            if (nextPos <= curPos) {
+                totalRounds++
+            }
             curPos = nextPos
         }
-        return totalDistance.toString()
+        return (totalRounds * 6 + curPos).toString()
     }
 
     override fun task2(input: List<String>, params: ParamsMap): String {
         var curWaypoint = 0
-        val lettersInProgram = input[0].groupBy { it }
-                .mapValues { it.value.size }
+        val lettersInProgram = input[0].asIterable()
+                .map(waypoints::indexOf)
+                .countBy { it }
                 .toMutableMap()
         var totalDistance = 0
         while (lettersInProgram.isNotEmpty()) {
-            var nextWaypoint: Char? = null
+            var nextWaypoint: Int? = null
             var distanceToTheNextWaypoint = Int.MIN_VALUE
             for ((waypoint, _) in lettersInProgram) {
-                val nextPos = waypoints.indexOf(waypoint)
-                val distanceToTheWaypoint = distanceBetweenWaypoints(curWaypoint, nextPos)
+                val distanceToTheWaypoint = distanceBetweenWaypoints(curWaypoint, waypoint)
                 if (distanceToTheWaypoint > distanceToTheNextWaypoint) {
                     nextWaypoint = waypoint
                     distanceToTheNextWaypoint = distanceToTheWaypoint
                 }
             }
-            if (nextWaypoint == null) {
-                break
-            }
             totalDistance += distanceToTheNextWaypoint
             totalDistance += 6 * (lettersInProgram[nextWaypoint]!! - 1)
             lettersInProgram.remove(nextWaypoint)
-            curWaypoint = waypoints.indexOf(nextWaypoint)
+            curWaypoint = nextWaypoint!!
         }
         return totalDistance.toString()
     }
