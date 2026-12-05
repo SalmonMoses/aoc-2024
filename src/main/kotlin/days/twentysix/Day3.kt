@@ -5,8 +5,6 @@ import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.geometry.Grid
-import me.salmonmoses.geometry.Vector2
-import me.salmonmoses.geometry.VirtualGrid
 import org.koin.core.annotation.Single
 
 @Single
@@ -30,7 +28,7 @@ class Day3 : DayTask {
         )
 
     override fun task1(input: List<String>, params: ParamsMap): String {
-        val grid = Grid(input.map { it.map { it == '#' } })
+        val grid = Grid(input.map { row -> row.map { it == '#' } })
         var squares = 0
         for (y in 0..<grid.height) {
             for (x in 0..<grid.width) {
@@ -54,12 +52,12 @@ class Day3 : DayTask {
     }
 
     override fun task2(input: List<String>, params: ParamsMap): String {
-        val grid = Grid(input.map { it.map { it == '#' } })
+        val grid = Grid(input.map { row -> row.map { it == '#' } })
         val trees = grid.filter { grid[it] }.toList()
         var squares = 0
         for ((i, topLeft) in trees.withIndex()) {
-            val remainingTrees = trees.drop(i + 1).filter { it.y >= topLeft.y && it.x > topLeft.x }
-            for (topRight in remainingTrees) {
+            for (topRight in trees.subList(i + 1, trees.size)) {
+                if (topRight.y < topLeft.y || topRight.x <= topLeft.x) continue
                 val size = topRight - topLeft
                 val rotatedSize = size.rotateClockwise()
                 val bottomLeft = topLeft + rotatedSize

@@ -18,13 +18,13 @@ class TaskRunner(
         tasks: List<DayTask>,
         val inputService: InputService,
 ) {
-    private val days: Map<Int, DayTask> = tasks.map { task ->
+    private val days: Map<Int, DayTask> = tasks.mapNotNull { task ->
         task::class.findAnnotation<Day>()?.let {
             val day = it.day
             val year = it.year
-            return@map (year * 100 + day) to task
+            return@mapNotNull (year * 100 + day) to task
         }
-    }.filterNotNull().toMap()
+    }.toMap()
 
     fun runDay(day: Int, year: Int) {
         if (!inputService.checkDayInput(day, year)) {
@@ -80,7 +80,7 @@ class TaskRunner(
             val actual = day.solver(spec.input.split("\n"), spec.params)
             val finishTime = System.currentTimeMillis() - time
             println(formatSpecCheckResult(title, actual, spec.expectedResult, finishTime))
-        } catch (e: NotImplementedError) {
+        } catch (_: NotImplementedError) {
             println(getNotImplementedError(title))
         }
     }
@@ -92,7 +92,7 @@ class TaskRunner(
             val finishTime = System.currentTimeMillis() - time
             print(Colored.backgroundForeground(" ${title.uppercase()} ", OutputColor.BLUE, OutputColor.BLACK))
             println(" Solution = $solution [${finishTime} ms]")
-        } catch (e: NotImplementedError) {
+        } catch (_: NotImplementedError) {
             println(getNotImplementedError(title))
         }
     }

@@ -84,5 +84,10 @@ fun <T> equalElementWise(a: List<T>, b: List<T>): Boolean {
     return true
 }
 
+fun <T> MutableList<T>.swapAndPop(index: Int) {
+    this[index] = this.last()
+    removeLast()
+}
+
 fun rangesOverlap(x: IntRange, y: IntRange): Boolean = x.last >= y.first && x.first <= y.last
 fun rangesOverlap(x: LongRange, y: LongRange): Boolean = x.last >= y.first && x.first <= y.last
