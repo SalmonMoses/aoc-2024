@@ -6,7 +6,7 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import org.koin.core.annotation.Single
 
-typealias Equation = Pair<Long, List<Long>>
+private typealias Equation = Pair<Long, List<Long>>
 
 @Single
 @Day(7, 2024)

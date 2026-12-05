@@ -8,7 +8,7 @@ import me.salmonmoses.utils.DequeIterator
 import org.koin.core.annotation.Single
 import kotlin.collections.iterator
 
-sealed interface Operation {
+private sealed interface Operation {
     fun apply(value: Long): Long
 
     class Append(val value: Long) : Operation {
@@ -44,10 +44,10 @@ class Day5 : DayTask {
     override val spec2: TaskSpec
         get() = TaskSpec("[9] [*9] [/2] [1->9] [oct] [bksp]", "35332647")
 
-    data class OperationContext(val currentValue: Long, val nextInstruction: Operation)
-    data class OperationContextWithDepth(val currentValue: Long, val nextInstruction: Operation, val depth: Int)
+    private data class OperationContext(val currentValue: Long, val nextInstruction: Operation)
+    private data class OperationContextWithDepth(val currentValue: Long, val nextInstruction: Operation, val depth: Int)
 
-    fun findNumbersWithInstructions(instructions: List<Operation>, maxDepth: Int): Set<Long> {
+    private fun findNumbersWithInstructions(instructions: List<Operation>, maxDepth: Int): Set<Long> {
         val foundNumbers = mutableSetOf<Long>()
         val queueInstructions: ArrayDeque<OperationContextWithDepth> = ArrayDeque()
         instructions.forEach { queueInstructions.add(OperationContextWithDepth(0, it, 1)) }
@@ -61,7 +61,7 @@ class Day5 : DayTask {
         return foundNumbers
     }
 
-    fun findNumbersWithInstructions4Digits(instructions: List<Operation>): Set<Long> {
+    private fun findNumbersWithInstructions4Digits(instructions: List<Operation>): Set<Long> {
         val foundNumbers = mutableSetOf<Long>()
         val queueInstructions: ArrayDeque<OperationContext> = ArrayDeque()
         val visited = mutableSetOf<OperationContext>()
@@ -83,7 +83,7 @@ class Day5 : DayTask {
         return foundNumbers
     }
 
-    fun parseInstructions(source: String): List<Operation> = source.split(" ")
+    private fun parseInstructions(source: String): List<Operation> = source.split(" ")
             .filter { it.startsWith("[") && it.endsWith("]") }
             .map { it.substring(1, it.length - 1) }
             .map {

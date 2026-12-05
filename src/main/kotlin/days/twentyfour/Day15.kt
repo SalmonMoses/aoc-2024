@@ -10,14 +10,14 @@ import me.salmonmoses.geometry.Vector2
 import me.salmonmoses.utils.*
 import org.koin.core.annotation.Single
 
-enum class MapEntityType { Wall, Box, Floor }
-class MapEntity(
+private enum class MapEntityType { Wall, Box, Floor }
+private class MapEntity(
         val type: MapEntityType,
         var position: Vector2,
         val size: Vector2
 )
 
-class RobotMap(val width: Int, val height: Int) {
+private class RobotMap(val width: Int, val height: Int) {
     val grid = MutableGrid<MapEntity?>(width, height) { null }
 
     fun placeEntity(entity: MapEntity) {

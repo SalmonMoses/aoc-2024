@@ -9,9 +9,9 @@ import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.utils.DequeIterator
 import org.koin.core.annotation.Single
 
-typealias Button = List<Int>
-//typealias Joltage = List<Int>
-typealias MachineState = List<Boolean>
+private typealias Button = List<Int>
+//private typealias Joltage = List<Int>
+private typealias MachineState = List<Boolean>
 
 @Single
 @Day(10, 2025)

@@ -7,7 +7,7 @@ import me.salmonmoses.days.TaskSpec
 import org.koin.core.annotation.Single
 import java.math.BigInteger
 
-object Disassembler {
+private object Disassembler {
     fun getOperand(op: Long) = when (op) {
         in 0..3 -> op.toString()
         4L -> "A"
