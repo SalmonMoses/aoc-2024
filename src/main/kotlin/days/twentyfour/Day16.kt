@@ -4,7 +4,7 @@ import me.salmonmoses.days.Day
 import me.salmonmoses.days.DayTask
 import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
-import me.salmonmoses.geometry.Grid
+import me.salmonmoses.geometry.grids.Grid
 import me.salmonmoses.geometry.Vector2
 import org.koin.core.annotation.Single
 import java.util.*

@@ -6,7 +6,6 @@ import me.salmonmoses.days.ParamsMap
 import me.salmonmoses.days.TaskSpec
 import me.salmonmoses.utils.DequeIterator
 import org.koin.core.annotation.Single
-import kotlin.collections.iterator
 
 private sealed interface Operation {
     fun apply(value: Long): Long
@@ -47,7 +46,7 @@ class Day5 : DayTask {
     private data class OperationContext(val currentValue: Long, val nextInstruction: Operation)
     private data class OperationContextWithDepth(val currentValue: Long, val nextInstruction: Operation, val depth: Int)
 
-    private fun findNumbersWithInstructions(instructions: List<Operation>, maxDepth: Int): Set<Long> {
+    private fun findNumbersWithMaxDepth(instructions: List<Operation>, maxDepth: Int): Set<Long> {
         val foundNumbers = mutableSetOf<Long>()
         val queueInstructions: ArrayDeque<OperationContextWithDepth> = ArrayDeque()
         instructions.forEach { queueInstructions.add(OperationContextWithDepth(0, it, 1)) }
@@ -61,7 +60,7 @@ class Day5 : DayTask {
         return foundNumbers
     }
 
-    private fun findNumbersWithInstructions4Digits(instructions: List<Operation>): Set<Long> {
+    private fun findNumbersWithMax4Digits(instructions: List<Operation>): Set<Long> {
         val foundNumbers = mutableSetOf<Long>()
         val queueInstructions: ArrayDeque<OperationContext> = ArrayDeque()
         val visited = mutableSetOf<OperationContext>()
@@ -87,31 +86,25 @@ class Day5 : DayTask {
             .filter { it.startsWith("[") && it.endsWith("]") }
             .map { it.substring(1, it.length - 1) }
             .map {
-                if (it == "oct") {
-                    return@map Operation.ToOctal
-                } else if (it == "bksp") {
-                    return@map Operation.Backspace
-                } else if (it.startsWith("*")) {
-                    return@map Operation.Multiplication(it.substring(1).toLong())
-                } else if (it.startsWith("/")) {
-                    return@map Operation.Division(it.substring(1).toLong())
-                } else {
-                    val replaceTokens = it.split("->").map(String::toLong)
-                    if (replaceTokens.size == 2) {
-                        return@map Operation.Replace(replaceTokens[0], replaceTokens[1])
-                    } else {
-                        return@map Operation.Append(replaceTokens[0])
+                when {
+                    it == "oct" -> return@map Operation.ToOctal
+                    it == "bksp" -> return@map Operation.Backspace
+                    it.startsWith("*") -> return@map Operation.Multiplication(it.substring(1).toLong())
+                    it.startsWith("/") -> return@map Operation.Division(it.substring(1).toLong())
+                    else -> {
+                        val replaceTokens = it.split("->").map(String::toLong)
+                        if (replaceTokens.size == 2) {
+                            return@map Operation.Replace(replaceTokens[0], replaceTokens[1])
+                        } else {
+                            return@map Operation.Append(replaceTokens[0])
+                        }
                     }
                 }
             }
 
-    override fun task1(input: List<String>, params: ParamsMap): String {
-        val operations = parseInstructions(input[0])
-        return findNumbersWithInstructions(operations, 3).sum().toString()
-    }
+    override fun task1(input: List<String>, params: ParamsMap): String =
+            findNumbersWithMaxDepth(parseInstructions(input[0]), 3).sum().toString()
 
-    override fun task2(input: List<String>, params: ParamsMap): String {
-        val operations = parseInstructions(input[0])
-        return findNumbersWithInstructions4Digits(operations).sum().toString()
-    }
+    override fun task2(input: List<String>, params: ParamsMap): String =
+            findNumbersWithMax4Digits(parseInstructions(input[0])).sum().toString()
 }
