@@ -91,14 +91,11 @@ class Day5 : DayTask {
                     it == "bksp" -> return@map Operation.Backspace
                     it.startsWith("*") -> return@map Operation.Multiplication(it.substring(1).toLong())
                     it.startsWith("/") -> return@map Operation.Division(it.substring(1).toLong())
-                    else -> {
+                    it.contains("->") -> {
                         val replaceTokens = it.split("->").map(String::toLong)
-                        if (replaceTokens.size == 2) {
-                            return@map Operation.Replace(replaceTokens[0], replaceTokens[1])
-                        } else {
-                            return@map Operation.Append(replaceTokens[0])
-                        }
+                        return@map Operation.Replace(replaceTokens[0], replaceTokens[1])
                     }
+                    else -> return@map Operation.Append(it.toLong())
                 }
             }
 

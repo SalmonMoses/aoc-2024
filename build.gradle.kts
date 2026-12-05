@@ -1,7 +1,6 @@
 plugins {
-    kotlin("jvm") version "2.2.10"
-    kotlin("kapt") version "2.2.21"
-    alias(libs.plugins.ksp)
+    kotlin("jvm") version "2.4.20"
+    alias(libs.plugins.koin.compiler)
 }
 
 group = "me.salmonmoses"
@@ -9,22 +8,20 @@ version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
+    gradlePluginPortal()
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_24
+    sourceCompatibility = JavaVersion.VERSION_25
 }
 
 dependencies {
     testImplementation(kotlin("test"))
 
     // Koin
-    implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     // Koin Annotations
     implementation(libs.koin.annotations)
-    // Koin Annotations KSP Compiler
-    ksp(libs.koin.ksp.compiler)
     // define a BOM and its version
     implementation(project.dependencies.platform("com.squareup.okhttp3:okhttp-bom:4.12.0"))
 
@@ -39,8 +36,4 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-}
-
-kapt {
-    correctErrorTypes = true
 }

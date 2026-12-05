@@ -8,6 +8,7 @@ import me.salmonmoses.utils.Colored
 import me.salmonmoses.utils.OutputColor
 import okhttp3.OkHttpClient
 import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.Configuration
 import org.koin.core.annotation.Module
 import org.koin.core.annotation.Single
 import java.util.*
@@ -133,7 +134,8 @@ class TaskRunner(
 }
 
 @Module
-@ComponentScan
+@ComponentScan("me.salmonmoses")
+@Configuration
 class TaskRunnerModule {
     @Single
     fun httpClient(): OkHttpClient = OkHttpClient.Builder().build()
