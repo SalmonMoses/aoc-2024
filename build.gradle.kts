@@ -37,3 +37,9 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+koinCompiler {
+    compileSafety = false
+    strictSafety = false
+    strictSafetyForceOff = true
+}

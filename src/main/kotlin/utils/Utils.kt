@@ -1,5 +1,6 @@
 package me.salmonmoses.utils
 
+import me.salmonmoses.geometry.Vector2
 import kotlin.math.absoluteValue
 import kotlin.math.roundToLong
 
@@ -91,3 +92,8 @@ fun <T> MutableList<T>.swapAndPop(index: Int) {
 
 fun rangesOverlap(x: IntRange, y: IntRange): Boolean = x.last >= y.first && x.first <= y.last
 fun rangesOverlap(x: LongRange, y: LongRange): Boolean = x.last >= y.first && x.first <= y.last
+
+fun String.toVector2(): Vector2 {
+    val (x, y) = split(",").map { it.toInt() }
+    return Vector2(x, y)
+}

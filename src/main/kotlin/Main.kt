@@ -8,6 +8,5 @@ fun main() {
         fileProperties()
     }.koin
 
-//    koin.get<TaskRunner>().runToday()
-    koin.get<TaskRunner>().runDay(5, 2026)
+    koin.get<TaskRunner>().runToday()
 }

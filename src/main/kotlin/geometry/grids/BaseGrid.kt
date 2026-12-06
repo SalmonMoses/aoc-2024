@@ -14,6 +14,9 @@ abstract class BaseGrid<T> : Iterable<Vector2> {
 
     fun isValid(point: Vector2): Boolean = isValid(point.x, point.y)
 
+    fun row(y: Int): Sequence<T> = (0..<width).asSequence().map { get(it, y) }
+    fun rows(): Iterable<Int> = 0..<height
+
     open fun getNeighbors(x: Int, y: Int): List<Vector2> {
         val neighbors = mutableListOf<Vector2>()
         if (isValid(x + 1, y)) {
