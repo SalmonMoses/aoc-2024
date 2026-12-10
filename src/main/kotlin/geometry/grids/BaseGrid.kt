@@ -10,6 +10,9 @@ abstract class BaseGrid<T> : Iterable<Vector2> {
     abstract operator fun get(x: Int, y: Int): T
     open operator fun get(point: Vector2): T = get(point.x, point.y)
 
+    open fun tryGet(x: Int, y: Int): T? = if (isValid(x, y)) get(x, y) else null
+    open fun tryGet(point: Vector2): T? = if (isValid(point)) get(point) else null
+
     open fun isValid(x: Int, y: Int): Boolean = x in 0..<width && y in 0..<height
 
     fun isValid(point: Vector2): Boolean = isValid(point.x, point.y)
@@ -59,5 +62,5 @@ abstract class BaseGrid<T> : Iterable<Vector2> {
     }
 
     override operator fun iterator(): Iterator<Vector2> =
-            (0..<height).cartesianProduct(0..<width).map { (x, y) -> Vector2(x, y) }.iterator()
+            (0..<width).cartesianProduct(0..<height).map { (x, y) -> Vector2(x, y) }.iterator()
 }
